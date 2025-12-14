@@ -1,0 +1,33 @@
+{
+    "siteName": "69书吧",
+    "siteUrl": "https://www.69shuba.com",
+    "httpHeaders": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+        "Referer": "https://www.69shuba.com/"
+    },
+    "searchUrl": "https://www.69shuba.com/modules/article/search.php",
+    "searchPostData": "searchkey=%key%",
+    "searchEncoding": "gbk", 
+    "ruleSearch": {
+        "list": "//tr[td]",
+        "name": "td[1]/a",
+        "author": "td[3]",
+        "detailUrl": "td[1]/a/@href"
+    },
+    "ruleBookInfo": {
+        "name": "//meta[@property='og:title']/@content",
+        "author": "//meta[@property='og:novel:author']/@content",
+        "coverUrl": "//meta[@property='og:image']/@content",
+        "intro": "//div[@class='navtxt']/p/text()",
+        "kind": "//meta[@property='og:novel:category']/@content"
+    },
+    "ruleToc": {
+        "list": "//div[@id='catalog']//li/a | //ul[@class='mulu_list']//li/a", 
+        "name": "text()",
+        "url": "@href"
+    },
+    "ruleContent": {
+        "content": "//div[@class='txtnav']",
+        "replaceRegex": "##69书吧.*|\\(本章完\\)|请记住本书首发域名.*"
+    }
+}
